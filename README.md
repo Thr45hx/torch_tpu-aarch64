@@ -3,6 +3,8 @@ A GitHub Actions job that builds Google's [torch_tpu](https://github.com/google-
 
 The package does not contain `libtpu`: on ARM you supply your own `libtpu.so`, or any other library with the same public [PJRT](https://github.com/openxla/xla/tree/main/xla/pjrt/c) interface.
 
-**State:** the job is new and has not finished yet. When it has, the wheel is under Actions, in the artifacts of the last run.
+**State (2026-12-30):** built in the first round, in just under 5 hours: `torch_tpu-0.3.0.dev20261230051616`, Python 3.12, sha256 `ac97c2bf1179378d21e014635bcf1cbbaab5161226b341b6ed4241c318a776dd`. The wheel is in the artifacts of [run 52685126685](https://github.com/Thr45hx/torch_tpu-aarch64/actions/runs/52685126685) until 2027-01-29 (needs a GitHub login). After that, start the job again in your own copy.
+
+**Tested so far:** on a Pixel 11 Pro XL with PyTorch 2.15.0 and [our own library](https://github.com/xThr45hx-npu/pixel-tensor-npu/tree/main/backends/pjrt) in `libtpu`'s place: `torch.compile(backend="tpu")` adds two arrays, exact. Nothing larger, and no other machine yet.
 
 One job may run 6 hours on GitHub, so the build stops in time, keeps what it has in the cache, and starts its next round itself.
